@@ -28,6 +28,13 @@
   vapor–liquid–solid boiling flow.
 \newblock {\em Powder Technology 291\/} (2016), 201--213.
 
+\bibitem{arienti2004shock}
+{\sc Arienti, M., Morano, E., and Shepherd, J.}
+\newblock Shock and detonation modeling with the mie-gr{\"u}neisen equation of
+  state.
+\newblock {\em Graduate Aeronautical Laboratories Report FM99-8, California
+  Institute of Technology, Pasadena, CA\/} (2004).
+
 \bibitem{arienti2014embedded}
 {\sc Arienti, M., and Sussman, M.}
 \newblock An embedded level set method for sharp-interface multiphase
