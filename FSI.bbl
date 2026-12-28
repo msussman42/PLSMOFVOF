@@ -92,6 +92,11 @@
 \newblock {\em International Journal of Impact Engineering 192\/} (2024),
   105030.
 
+\bibitem{de2016cartesian}
+{\sc De~Brauer, A., Iollo, A., and Milcent, T.}
+\newblock A cartesian scheme for compressible multimaterial models in 3d.
+\newblock {\em Journal of Computational Physics 313\/} (2016), 121--143.
+
 \bibitem{dehaoui2015viscosity}
 {\sc Dehaoui, A., Issenmann, B., and Caupin, F.}
 \newblock Viscosity of deeply supercooled water and its coupling to molecular
@@ -108,6 +113,12 @@
 {\sc Ferrari, D., Peshkov, I., Romenski, E., and Dumbser, M.}
 \newblock A unified htc multiphase model of continuum mechanics.
 \newblock {\em Journal of Computational Physics 521\/} (2025), 113553.
+
+\bibitem{Forest1996}
+{\sc Forest, C.~A.}
+\newblock Isentrope energy, hugoniot temperature, and the mie-gruneisen
+  equation of state.
+\newblock {\em AIP Conference Proceedings 370}, 1 (05 1996), 31--34.
 
 \bibitem{GAO2024106124}
 {\sc Gao, M., Mossier, P., and Munz, C.-D.}
@@ -219,6 +230,13 @@
 \newblock An experimental study on soft pdms materials for aircraft icing
   mitigation.
 \newblock {\em Applied Surface Science 447\/} (2018), 599--609.
+
+\bibitem{MaHsiaoGnanaskandanDeng2025}
+{\sc Ma, J., Hsiao, C.-T., Gnanaskandan, A., and Deng, X.}
+\newblock Mbafus: A virtual lab of microbubble-augmented focused ultrasound for
+  noninvasive tumor ablation based on two-way coupled euler–lagrange
+  modeling.
+\newblock {\em Journal of Medical Devices 19}, 3 (05 2025), 034501.
 
 \bibitem{maire2013nominally}
 {\sc Maire, P.-H., Abgrall, R., Breil, J., Loub{\`e}re, R., and Rebourcet, B.}
@@ -362,12 +380,6 @@
   Jr}, M., Budiardja, R.~D., Abbott, S., Colonius, T., and Bryngelson, S.~H.}
 \newblock Mfc 5.0: An exascale many-physics flow solver.
 \newblock {\em Computer Physics Communications 322\/} (2026), 110055.
-
-\bibitem{xiaxi1989convergence}
-{\sc Xiaxi, D., Gui-Qiang, C., and Peizhu, L.}
-\newblock Convergence of the fractional step lax-friedrichs scheme and godunov
-  scheme for the isentropic system of gas dynamics.
-\newblock {\em Communications in mathematical physics 121}, 1 (1989), 63--84.
 
 \bibitem{xiong2026bubble}
 {\sc Xiong, Q., Liu, L., Zhu, X., Li, Y., Wang, T., and Dong, X.}
