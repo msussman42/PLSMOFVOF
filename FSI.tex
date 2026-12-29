@@ -463,6 +463,9 @@ that no new extrema are generated for $\vec{u}^{\ast}$ and $E^{\ast}$, the
 updated density $\rho^{n+1}$ is positive, and the discrete mass,
 momentum, and energy are conserved.
 
+
+
+
 \begin{comment}
 \begin{eqnarray}
 \sum_{i_{f}j_{f}} |\Omega_{i_{f}j_{f}}|
@@ -493,8 +496,10 @@ energy exactly:
   (\rho^{n+1}_{i_{f}j_{f}}E^{n+1}_{i_{f},j_{f}}-
    \rho^{n+1}_{i_{f}j_{f}}E^{\ast}_{i_{f}j_{f}})=0.
 \end{eqnarray}
-
 \end{comment}
+
+
+
 
 For incompressible flows, it has already been shown that the
 staggered grid discretization \cite{LECHENADEC2013185} of steps
@@ -523,7 +528,7 @@ times slower in three dimensions than
 a cell centered, unsplit, algorithm.  
 \item The articles by \cite{de2016cartesian} and 
 \cite{tran2004particle}, for example, are cell centered and unsplit, but they
-do not report simulations with the interaction of incompressible
+do not report simulations of incompressible
 multiphase flows, with 
 prominent surface tension effects, 
 interacting with flexible materials.
@@ -802,9 +807,18 @@ One form of the Zerilli Armstrong model yield stress is given by,
 
 The energy contribution due to elasto-plastic deformation is modeled as,
 \begin{eqnarray}
-	\beta\dot{\epsilon}^{p}S_{e},
+\beta\dot{W}_{p}\equiv\beta\dot{\epsilon}^{p}S_{e},
 \end{eqnarray}
-and is added to (\ref{energy}).  In order to determine $\Lambda$, as it
+and is a source in the following temperature equation
+(\cite{tran2004particle,camacho1997adaptive}),
+\begin{eqnarray}
+(\rho c_{v} T)_{t} + \nabla\cdot(\rho c_{v} T \vec{u})=
+\nabla\cdot (k\nabla T)+
+\beta \dot{W}_{p},
+\end{eqnarray}
+which is used in lieu of (\ref{energy}).
+\par
+In order to determine $\Lambda$, as it
 appears in (\ref{plastic_strain_rate}), a ``radial
 return algorithm'' is implemented as given by 
 Algorithm \ref{radial_return_algorithm}.  We refer the reader also to 
@@ -993,16 +1007,6 @@ Remarks:
  needed in step 29 of Algorithm \ref{asym_multiphase},
  is described in more detail in our earlier 
  work\cite{li2015multiphase}.
-\item A property of our numerical method is that there is no longer a 
-  ``contact line singularity''\cite{ZENG2025114259,afkhami2009mesh} 
-  at triple junctions of gas, liquid, and
-  elastic materials.  Since the elastic material is 
-  deformable 
-  (very slightly if the physical properties warrant!) 
-  at
-  triple junctions, the mathematical model, and numerical
-  algorithm allows for both the no-slip condition and 
-  contact line dynamics to exist simultaneously.
 \end{enumerate}
 
 \subsection{Time step stability restrictions \label{cflsection} }
@@ -1028,7 +1032,8 @@ conditions\cite{ye2024improved,li2015multiphase}.
    \sqrt{\frac{\rho_{\Gamma}}{2\pi\sigma_{\Gamma}}}
  \end{eqnarray*}
  $\rho_{\Gamma}$ is given by Algorithm \ref{rhoMAC} when 
- $(\nabla H)_{\Gamma}\ne 0$.
+ $(\nabla H)_{\Gamma}\ne 0$.  The parameter $\theta$ in
+ Algorithm \ref{rhoMAC} is $1/2$ for all of our tests.
 \item[4. Elastic material stability constraint]
  \begin{eqnarray*}
  U_{elastic}=\sqrt{\frac{8 s : s}{\rho G}}
@@ -1936,27 +1941,40 @@ $32$ millimeters; clamped on the $40$ millimeter side.
 Simulation plate thickness is $1$ millimeter and simulation (cylindrical) 
 plate radius is $10$ millimeters.
 
-\subsection{Drop impact on rigid substrate and freezing with ice 
-  modeled as elastic material. Sensitivity to the Weber number}
+\subsection{Drop impact on rigid or flexible substrate and then 
+  freezing}
 
-Jin et al\cite{jin2025instantaneous}
+In this section we test our new algorithm for the problem of a water
+drop impacting a flexible or rigid substrate and then freezing.
+Our selection of physical properties for this problem comes from the
+article by Jin et al\cite{jin2025instantaneous}.  We prescribe the
+substrate temperature to be $29^{0}$C below freezing, the impact speed is
+$1.88$ meters per second, and the droplet diameter is $2.5$mm.  These
+properties correspond to Figure 7(lower left) 
+in \cite{jin2025instantaneous} and
+reproduced in Figure \ref{reproduce} herein.
+\par
+At freezing temperature, we prescribe the air-water 
+surface tension coefficient to be $80.0 \mbox{dyne}/cm^{2}$ and the water
+viscosity to be $0.019 g/(cm s)$.  The density of water and ice
+are $1.0 g/cm^{3}$ and $0.917 g/cm^{3}$ respectively.
+\par
+As mentioned in \cite{jin2025instantaneous}, the initial contact angle
+is $65.0$ degrees.  We have introduced an empirical parameter, $T_{CL}$, 
+which is the time for which the contact angle transitions from 
+$65$ degrees to zero degrees.  We tune $T_{CL}$ in order that
+the dimensionless spreading diameter, $D_{m}/D_{0}$, agrees between
+simulation and experiment.  
+\par
+We have also introduced the empirical parameter $L_{\mbox{gap}}$ which
+is the initial thickness of the initial ice ``seed layer'' in our
+simulations.  We tune $L_{\mbox{gap}}$ in order that the 
+simulation freezing time
+(assuming an idealized cylindrical drop with diameter $D_{m}$)
+$\tau_{q}$ agrees between simulation and experiment.
+\par
+dimensions of flexible ice/substrate
 
-Water droplet.
-
-%V_{0}=1.88 m/s  D_{0}=2.5 mm
-Weber number equals $123.0$
-Difference in substrate temperature and freezing temperature is
-$\Delta T=64^{0}$ Kelvin.
-
-According to \cite{dehaoui2015viscosity}, the
-viscosity of water at $223^{0}$ Kelvin is $17.0$ centipoise 
-(one poise equals $0.1$ $\mbox{Pascal}\cdot\mbox{second}$).
-Surface tension at $240^{0}$ Kelvin is $80$ dynes per square centimeter.
-Static angle of $65^{0}$
-imposed between liquid and ice or liquid and substrate.
-\begin{eqnarray}
-\mbox{We}==\frac{\rho U_{0}^{2}D_{o}}{\gamma}
-\end{eqnarray}
 
 \subsection{Impact of a Tungsten rod with a steel plate. }
 
