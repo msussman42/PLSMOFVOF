@@ -145,7 +145,16 @@ consisting of any number of materials, to include compressible
 fluids, incompressible fluids, ice, melt, vapor, and 
 solids undergoing elastic/plastic deformation.  
 The interfaces between materials
-are discretized using the continuous moment of fluid method.
+are discretized using the continuous moment of fluid method.  The 
+new method is validated by way of comparison with 
+previously reported experiments, 
+comparison with previous computational results,
+and by way of grid refinement studies.
+Comparisons are reported for the problem of drop impact on a
+flexible substrate, with or without freezing, high speed
+collision of tungsten and steel, and the underwater explosion of
+a JWL material, with growth and collapse against a flexible
+plate.
 %%Asymptotically preserving according to Degond? 
  
 \linenumbers
@@ -514,8 +523,10 @@ times slower in three dimensions than
 a cell centered, unsplit, algorithm.  
 \item The articles by \cite{de2016cartesian} and 
 \cite{tran2004particle}, for example, are cell centered and unsplit, but they
-do not report simulations with the interaction of multiphase flows with 
-prominent surface tension effects interacting with flexible materials.
+do not report simulations with the interaction of incompressible
+multiphase flows, with 
+prominent surface tension effects, 
+interacting with flexible materials.
 \end{enumerate}
 
 \subsection{Isentropic equation of state for materials 
@@ -541,7 +552,7 @@ following modeling assumptions:
 In \cite{tran2004particle}, they say ``For the applications considered 
 in this work, the conduction and elastic work terms are small
 compared to the plastic work term.'' So we further make the assumption
-that we do not include the term 
+in that we do not include the term 
 \begin{eqnarray}
 \alpha (3\lambda+2\mu)T_{0}\dot{\epsilon}^{e}_{kk}.
 \end{eqnarray}
