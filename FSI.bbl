@@ -1,11 +1,5 @@
 \begin{thebibliography}{10}
 
-\bibitem{afkhami2009mesh}
-{\sc Afkhami, S., Zaleski, S., and Bussmann, M.}
-\newblock A mesh-dependent model for applying dynamic contact angles to vof
-  simulations.
-\newblock {\em Journal of computational physics 228}, 15 (2009), 5370--5389.
-
 \bibitem{ahn2007multi}
 {\sc Ahn, H.~T., and Shashkov, M.}
 \newblock Multi-material interface reconstruction on generalized polyhedral
@@ -104,12 +98,10 @@
 \newblock A cartesian scheme for compressible multimaterial models in 3d.
 \newblock {\em Journal of Computational Physics 313\/} (2016), 121--143.
 
-\bibitem{dehaoui2015viscosity}
-{\sc Dehaoui, A., Issenmann, B., and Caupin, F.}
-\newblock Viscosity of deeply supercooled water and its coupling to molecular
-  diffusion.
-\newblock {\em Proceedings of the National Academy of Sciences 112}, 39 (2015),
-  12020--12025.
+\bibitem{de2012dynamics}
+{\sc de~Ruiter, J., Oh, J.~M., van~den Ende, D., and Mugele, F.}
+\newblock Dynamics of collapse of air films in drop impact.
+\newblock {\em Physical review letters 108}, 7 (2012), 074505.
 
 \bibitem{dressaire2015drop}
 {\sc Dressaire, E., Sauret, A., Boulogne, F., and Stone, H.~A.}
@@ -187,6 +179,13 @@
 \newblock Instantaneous interface freezing induced abnormal icing dynamics
   during droplet impact icing.
 \newblock {\em Applied Thermal Engineering\/} (2025), 129066.
+
+\bibitem{JIN2017716}
+{\sc Jin, Z., Zhang, H., and Yang, Z.}
+\newblock Experimental investigation of the impact and freezing processes of a
+  water droplet on an ice surface.
+\newblock {\em International Journal of Heat and Mass Transfer 109\/} (2017),
+  716--724.
 
 \bibitem{kim2018dynamics}
 {\sc Kim, J.-H., Rothstein, J.~P., and Shang, J.~K.}
@@ -401,6 +400,13 @@
   different elastic moduli on cavitation bubbles.
 \newblock {\em Experimental Thermal and Fluid Science 109\/} (2019), 109897.
 
+\bibitem{aircushion2016}
+{\sc Yang, Q., Luo, Z., Jiang, F., Luo, Y., Tan, S., Lu, Z., Zhang, Z., and
+  Liu, W.}
+\newblock Air cushion convection inhibiting icing of self-cleaning surfaces.
+\newblock {\em ACS Applied Materials and Interfaces 8}, 42 (10 2016),
+  29169--29178.
+
 \bibitem{ye2024improved}
 {\sc Ye, Z., Estebe, C., Liu, Y., Vahab, M., Huang, Z., Sussman, M.,
   Moradikazerouni, A., Shoele, K., Lian, Y., Ohta, M., et~al.}
@@ -414,11 +420,5 @@
 \newblock Experimental and numerical study of the near-field underwater
   explosion of a circular plate coated by rigid polyurethane foam.
 \newblock {\em Ocean Engineering 252\/} (2022), 111248.
-
-\bibitem{ZENG2025114259}
-{\sc Zeng, L., Rouhanitazangi, H., Chen, X., Lu, J., and Tryggvason, G.}
-\newblock Simulating moving contact lines in three-phase suspensions using a
-  front tracking method.
-\newblock {\em Journal of Computational Physics 539\/} (2025), 114259.
 
 \end{thebibliography}

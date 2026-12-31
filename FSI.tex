@@ -1959,19 +1959,33 @@ surface tension coefficient to be $80.0 \mbox{dyne}/cm^{2}$ and the water
 viscosity to be $0.019 g/(cm s)$.  The density of water and ice
 are $1.0 g/cm^{3}$ and $0.917 g/cm^{3}$ respectively.
 \par
-As mentioned in \cite{jin2025instantaneous}, the initial contact angle
+%InstantaneousInterfaceFreezing2026.pdf
+As mentioned in 
+\cite{jin2025instantaneous}, 
+the initial contact angle
 is $65.0$ degrees.  We have introduced an empirical parameter, $T_{CL}$, 
 which is the time for which the contact angle transitions from 
-$65$ degrees to zero degrees.  We tune $T_{CL}$ in order that
+$65$ degrees to zero degrees due to freezing.  We tune $T_{CL}$ in order that
 the dimensionless spreading diameter, $D_{m}/D_{0}$, agrees between
-simulation and experiment.  
+simulation and experiment.  $T_{CL}$ must be chosen sufficiently large so that
+the simulation $D_{m}/D_{0}$ does not exceed the experimental 
+measurement, but $T_{CL}$ cannot be too large so that ``recoiling''
+occurs\cite{JIN2017716}.
 \par
 We have also introduced the empirical parameter $L_{\mbox{gap}}$ which
 is the initial thickness of the initial ice ``seed layer'' in our
-simulations.  We tune $L_{\mbox{gap}}$ in order that the 
+simulations.  We tune 
+$L_{\mbox{gap}}$ 
+in order that the 
 simulation freezing time
 (assuming an idealized cylindrical drop with diameter $D_{m}$)
 $\tau_{q}$ agrees between simulation and experiment.
+The purpose of $L_{\mbox{gap}}$ is to model the sub-scale thermal
+contact properties between the ice lamella and substrate.  For example
+one would increase
+$L_{\mbox{gap}}$ in order to account for ``discontinuous contact induced
+by instantaneous interface freezing and thermal-mechanical 
+relaxation'' (\cite{jin2025instantaneous,aircushion2016,de2012dynamics}).
 \par
 dimensions of flexible ice/substrate
 
@@ -1979,6 +1993,12 @@ dimensions of flexible ice/substrate
 \subsection{Impact of a Tungsten rod with a steel plate. }
 
 \cite{tran2004particle}
+
+\subsection{Underwater explosion and bubble collapse at a rigid or flexible 
+ plate}
+
+
+
 
 %%\biboptions{sort&compress}
 \bibliography{cmof_paper}

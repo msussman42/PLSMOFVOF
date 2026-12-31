@@ -1,4 +1,4 @@
-This is BibTeX, Version 0.99d (TeX Live 2020)
+This is BibTeX, Version 0.99d (TeX Live 2021)
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: FSI.aux
 The style file: acm.bst
@@ -6,43 +6,43 @@ Database file #1: cmof_paper.bib
 Warning--empty journal in scandurra2016numerical
 You've used 68 entries,
             2253 wiz_defined-function locations,
-            948 strings with 18279 characters,
-and the built_in function-call counts, 25303 in all, are:
+            948 strings with 18251 characters,
+and the built_in function-call counts, 25389 in all, are:
 = -- 2398
-> -- 1476
+> -- 1496
 < -- 0
-+ -- 632
-- -- 536
-* -- 2339
-:= -- 4248
++ -- 639
+- -- 544
+* -- 2353
+:= -- 4268
 add.period$ -- 203
 call.type$ -- 68
-change.case$ -- 471
+change.case$ -- 475
 chr.to.int$ -- 0
 cite$ -- 69
 duplicate$ -- 626
-empty$ -- 1789
-format.name$ -- 536
-if$ -- 5010
+empty$ -- 1787
+format.name$ -- 544
+if$ -- 5026
 int.to.chr$ -- 0
 int.to.str$ -- 68
 missing$ -- 68
 newline$ -- 342
 num.names$ -- 136
-pop$ -- 348
+pop$ -- 352
 preamble$ -- 1
-purify$ -- 403
+purify$ -- 407
 quote$ -- 0
 skip$ -- 355
 stack$ -- 0
-substring$ -- 1787
+substring$ -- 1772
 swap$ -- 143
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 272
 warning$ -- 1
-while$ -- 233
+while$ -- 231
 width$ -- 70
 write$ -- 675
 (There was 1 warning)

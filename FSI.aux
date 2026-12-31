@@ -132,6 +132,8 @@
 \newlabel{plastic}{{34}{9}{Governing Equations in the bulk regions of a given material }{equation.2.34}{}}
 \newlabel{plastic_strain_rate}{{38}{9}{Governing Equations in the bulk regions of a given material }{equation.2.38}{}}
 \citation{tran2004particle}
+\citation{camacho1997adaptive}
+\citation{tran2004particle}
 \citation{palmore2019volume}
 \citation{villegas2016ghost}
 \citation{VAHAB2021}
@@ -139,18 +141,18 @@
 \citation{ye2024improved}
 \newlabel{Johnson}{{41}{10}{Governing Equations in the bulk regions of a given material }{equation.2.41}{}}
 \newlabel{zerilli}{{43}{10}{Governing Equations in the bulk regions of a given material }{equation.2.43}{}}
-\newlabel{radial_return_algorithm}{{3}{10}{Governing Equations in the bulk regions of a given material }{algorithm.3}{}}
-\@writefile{loa}{\contentsline {algorithm}{\numberline {3}{\ignorespaces Radial return algorithm for determining the plastic strain rate tensor $D^{p}$.}}{10}{algorithm.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Governing Equations at immiscible interfaces }{10}{subsection.2.2}\protected@file@percent }
+\newlabel{heat_flux}{{48}{10}{Governing Equations at immiscible interfaces }{equation.2.48}{}}
 \citation{jemison2014compressible}
 \citation{LECHENADEC2013185}
 \citation{sugiyama2011full}
 \citation{shin2020interaction}
 \citation{GUITTET2015215}
 \citation{jemison2014compressible}
-\citation{shin2020interaction}
-\newlabel{heat_flux}{{47}{11}{Governing Equations at immiscible interfaces }{equation.2.47}{}}
+\newlabel{radial_return_algorithm}{{3}{11}{Governing Equations in the bulk regions of a given material }{algorithm.3}{}}
+\@writefile{loa}{\contentsline {algorithm}{\numberline {3}{\ignorespaces Radial return algorithm for determining the plastic strain rate tensor $D^{p}$.}}{11}{algorithm.3}\protected@file@percent }
 \@writefile{toc}{\contentsline {section}{\numberline {3}Discretization for multiphase flows interacting with elastic materials}{11}{section.3}\protected@file@percent }
+\citation{shin2020interaction}
 \citation{arienti2014embedded}
 \citation{arienti2014embedded}
 \citation{VAHAB2021}
@@ -158,10 +160,8 @@
 \citation{ye2024improved}
 \citation{ye2024improved}
 \citation{kwatra2009method}
+\newlabel{pressure_equation}{{54}{12}{Discretization for multiphase flows interacting with elastic materials}{equation.3.54}{}}
 \citation{li2015multiphase}
-\citation{ZENG2025114259}
-\citation{afkhami2009mesh}
-\newlabel{pressure_equation}{{53}{12}{Discretization for multiphase flows interacting with elastic materials}{equation.3.53}{}}
 \citation{ye2024improved}
 \citation{li2015multiphase}
 \citation{ye2024improved}
@@ -194,6 +194,7 @@
 \newlabel{rhoMAC}{{8}{16}{Time step stability restrictions \label {cflsection} }{algorithm.8}{}}
 \@writefile{loa}{\contentsline {algorithm}{\numberline {8}{\ignorespaces Algorithm for determining the face centered density, $\rho _{i+1/2,j}$ at cell face $(i+1/2,j)$  }}{16}{algorithm.8}\protected@file@percent }
 \citation{jin2025instantaneous}
+\citation{jin2025instantaneous}
 \@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces  Illustration of the Eulerian Implicit, Lagrangian Explicit cell integrated semi-Lagrangian (CISL) method\cite  {jemison2014compressible,scardovelli2003interface}. Rather than have separate traversals through the grid for the cell-centered, face centered, and edge centered variables, we instead interpolate all variables to a refined grid, followed by one traversal through the refined grid, and then conservatively average the respective results back to their defined control volumes. }}{17}{figure.1}\protected@file@percent }
 \newlabel{EILE}{{1}{17}{Illustration of the Eulerian Implicit, Lagrangian Explicit cell integrated semi-Lagrangian (CISL) method\cite {jemison2014compressible,scardovelli2003interface}. Rather than have separate traversals through the grid for the cell-centered, face centered, and edge centered variables, we instead interpolate all variables to a refined grid, followed by one traversal through the refined grid, and then conservatively average the respective results back to their defined control volumes}{figure.1}{}}
 \@writefile{toc}{\contentsline {section}{\numberline {4}Results}{17}{section.4}\protected@file@percent }
@@ -204,46 +205,51 @@
 \newlabel{recombination}{{3}{19}{After Cell Integrated Semi-Lagrangian advection\cite {jemison2014compressible,scardovelli2003interface} on the refined grid, the cell centered variables, $F_{m}$, $\phi _{m}$, and $E_{m}$, and the face centered variables, $(u,v)$, are conservatively ``recombined'' back to their respective control voume locations. The deviatoric stress tensor components, $s_{m}^{xx,yy,\Theta \Theta }$ (RZ), are conservatively recombined to the cell centered control volumes, and then piecewise constant prolongated back to the refined grid. The off-diagonal deviatoric stress tensor component, $s_{xy}$, is conservatively recombined to the node control volume (RZ) (edge centers in 3D), and then piecewise constant prolongated back to the refined grid. The material density, $\rho _{m}$, do not need to be recombined}{figure.3}{}}
 \@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces The phase change algorithm: (1) the phase change speed, $|\dot  {m}|/\rho $, is approximated at all narrow band cells by evaluating $|\dot  {m}|/\rho $ at the corresponding closest point on the interface ($\Gamma ^{n}$). (2) The change in volume fraction due to unsplit CISL advection determines the overall mass correction, $M_{cor}$, due to expansion or compression, $M_{cor}=\DOTSB \sum@ \slimits@ (F_{dest}^{new}-F_{dest}^{old})V_{grid}(\rho _{m_{s}}-\rho _{m_{d}})$. $M_{cor}$ becomes a source term for the projection step if the material is incompressible, or directly increments the density if the material is compressible. (3) $M_{cor}$ is distributed to the vapor (destination) side of the $\Gamma ^{n+1}$ interface if the interface speed is $\vec  {u}_{m_{s}}+\frac  {|\dot  {m}|}{\rho _{m_{s}}}\vec  {n}_{\Gamma }$ , and $M_{cor}$ is distributed to the liquid (source) side of the interface if the interface speed is $\vec  {u}_{m_{d}}+\frac  {|\dot  {m}|}{\rho _{m_{d}}}\vec  {n}_{\Gamma }$. Referring to the diagram, if distributing $M_{cor}$ to the vapor side, $M_{cor}$ must be all distributed beyond the blue region into the red region.  }}{20}{figure.4}\protected@file@percent }
 \newlabel{mdotproblem}{{4}{20}{The phase change algorithm: (1) the phase change speed, $|\dot {m}|/\rho $, is approximated at all narrow band cells by evaluating $|\dot {m}|/\rho $ at the corresponding closest point on the interface ($\Gamma ^{n}$). (2) The change in volume fraction due to unsplit CISL advection determines the overall mass correction, $M_{cor}$, due to expansion or compression, $M_{cor}=\sum (F_{dest}^{new}-F_{dest}^{old})V_{grid}(\rho _{m_{s}}-\rho _{m_{d}})$. $M_{cor}$ becomes a source term for the projection step if the material is incompressible, or directly increments the density if the material is compressible. (3) $M_{cor}$ is distributed to the vapor (destination) side of the $\Gamma ^{n+1}$ interface if the interface speed is $\vec {u}_{m_{s}}+\frac {|\dot {m}|}{\rho _{m_{s}}}\vec {n}_{\Gamma }$ , and $M_{cor}$ is distributed to the liquid (source) side of the interface if the interface speed is $\vec {u}_{m_{d}}+\frac {|\dot {m}|}{\rho _{m_{d}}}\vec {n}_{\Gamma }$. Referring to the diagram, if distributing $M_{cor}$ to the vapor side, $M_{cor}$ must be all distributed beyond the blue region into the red region}{figure.4}{}}
-\citation{dehaoui2015viscosity}
-\citation{tran2004particle}
-\bibdata{cmof_paper}
-\bibcite{afkhami2009mesh}{1}
+\citation{jin2025instantaneous}
+\citation{JIN2017716}
+\citation{jin2025instantaneous}
+\citation{aircushion2016}
+\citation{de2012dynamics}
 \@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Example for determining the mixture density in face centered control volumes. In this case, the face is $(i+1/2,j)$. Momentum conservation is guaranteed since the density for each material is discretized on the refined grid $(2i+1,2j)$, $(2i+1,2j+1)$, $(2i+2,2j)$, and $(2i+2,2j+1)$. The Fluid regions tessellate the computational domain ($\Omega _{1}$, $\Omega _{1,Ghost}$, $\Omega _{2}$, $\Omega _{2,Ghost}$) and the elastic material regions ($\Omega _{3}$) are embedded within the computational domain. Prior to computing mixture density, we use the nested dissection algorithm in order to convert the material reconstruction so that Fluid and Elastic materials tessellate the computational domain ($\Omega _{1}$, $\Omega _{2}$, $\Omega _{3}$). }}{21}{figure.5}\protected@file@percent }
 \newlabel{MAC_density_fig}{{5}{21}{Example for determining the mixture density in face centered control volumes. In this case, the face is $(i+1/2,j)$. Momentum conservation is guaranteed since the density for each material is discretized on the refined grid $(2i+1,2j)$, $(2i+1,2j+1)$, $(2i+2,2j)$, and $(2i+2,2j+1)$. The Fluid regions tessellate the computational domain ($\Omega _{1}$, $\Omega _{1,Ghost}$, $\Omega _{2}$, $\Omega _{2,Ghost}$) and the elastic material regions ($\Omega _{3}$) are embedded within the computational domain. Prior to computing mixture density, we use the nested dissection algorithm in order to convert the material reconstruction so that Fluid and Elastic materials tessellate the computational domain ($\Omega _{1}$, $\Omega _{2}$, $\Omega _{3}$)}{figure.5}{}}
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Drop impact on rigid substrate and freezing with ice modeled as elastic material. Sensitivity to the Weber number}{21}{subsection.4.2}\protected@file@percent }
-\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Impact of a Tungsten rod with a steel plate. }{21}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}Drop impact on rigid or flexible substrate and then freezing}{21}{subsection.4.2}\protected@file@percent }
 \@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Left: The elastic velocity field is derived from the overall ``fluid'' velocity field by extrapolating the fluid velocity from within elastic materials (at least one adjoining cell to a face element has a positive elastic level set value) to the outside of elastic materials. The closest elastic material velocity is determined from $9^{3}$ stencils about ``non-elastic'' velocities. In this illustration, magenta corresponds to vertical fluid velocities, cyan corresponds to horizontal fluid velocities, and red is the elastic material velocity. Right: The inverse distance squared weighted elastic material configuration tensor value is determined from $9^{3}$ stencils about the surrounding ``non-elastic'' sub-cells. In this illustration, red points correspond to the elastic material. }}{22}{figure.6}\protected@file@percent }
 \newlabel{extended_velocity}{{6}{22}{Left: The elastic velocity field is derived from the overall ``fluid'' velocity field by extrapolating the fluid velocity from within elastic materials (at least one adjoining cell to a face element has a positive elastic level set value) to the outside of elastic materials. The closest elastic material velocity is determined from $9^{3}$ stencils about ``non-elastic'' velocities. In this illustration, magenta corresponds to vertical fluid velocities, cyan corresponds to horizontal fluid velocities, and red is the elastic material velocity. Right: The inverse distance squared weighted elastic material configuration tensor value is determined from $9^{3}$ stencils about the surrounding ``non-elastic'' sub-cells. In this illustration, red points correspond to the elastic material}{figure.6}{}}
-\bibcite{ahn2007multi}{2}
-\bibcite{ahn2009adaptive}{3}
-\bibcite{almgren2006low}{4}
-\bibcite{AN2016201}{5}
-\bibcite{arienti2004shock}{6}
-\bibcite{arienti2014embedded}{7}
-\bibcite{banks2014analysis}{8}
-\bibcite{banks2018stable}{9}
-\bibcite{BIBAL2024112750}{10}
-\bibcite{boscarino2018all}{11}
-\bibcite{camacho1997adaptive}{12}
-\bibcite{chen2026numerical}{13}
-\bibcite{CHERTOCK2026119292}{14}
-\bibcite{choi2024novel}{15}
-\bibcite{cui2024oblique}{16}
-\bibcite{de2016cartesian}{17}
-\bibcite{dehaoui2015viscosity}{18}
-\bibcite{dressaire2015drop}{19}
-\bibcite{FERRARI2025113553}{20}
-\bibcite{Forest1996}{21}
-\bibcite{GAO2024106124}{22}
-\bibcite{gao2026experimental}{23}
-\bibcite{gao2025study}{24}
-\bibcite{gretarsson2011numerically}{25}
-\bibcite{GUITTET2015215}{26}
-\bibcite{he2024research}{27}
-\bibcite{jemison2013coupled}{28}
-\bibcite{jemison2014compressible}{29}
-\bibcite{jemison2015filament}{30}
-\bibcite{jin2025instantaneous}{31}
+\citation{tran2004particle}
+\bibdata{cmof_paper}
+\bibcite{ahn2007multi}{1}
+\bibcite{ahn2009adaptive}{2}
+\bibcite{almgren2006low}{3}
+\bibcite{AN2016201}{4}
+\bibcite{arienti2004shock}{5}
+\bibcite{arienti2014embedded}{6}
+\bibcite{banks2014analysis}{7}
+\bibcite{banks2018stable}{8}
+\bibcite{BIBAL2024112750}{9}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}Impact of a Tungsten rod with a steel plate. }{23}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}Underwater explosion and bubble collapse at a rigid or flexible plate}{23}{subsection.4.4}\protected@file@percent }
+\bibcite{boscarino2018all}{10}
+\bibcite{camacho1997adaptive}{11}
+\bibcite{chen2026numerical}{12}
+\bibcite{CHERTOCK2026119292}{13}
+\bibcite{choi2024novel}{14}
+\bibcite{cui2024oblique}{15}
+\bibcite{de2016cartesian}{16}
+\bibcite{de2012dynamics}{17}
+\bibcite{dressaire2015drop}{18}
+\bibcite{FERRARI2025113553}{19}
+\bibcite{Forest1996}{20}
+\bibcite{GAO2024106124}{21}
+\bibcite{gao2026experimental}{22}
+\bibcite{gao2025study}{23}
+\bibcite{gretarsson2011numerically}{24}
+\bibcite{GUITTET2015215}{25}
+\bibcite{he2024research}{26}
+\bibcite{jemison2013coupled}{27}
+\bibcite{jemison2014compressible}{28}
+\bibcite{jemison2015filament}{29}
+\bibcite{jin2025instantaneous}{30}
+\bibcite{JIN2017716}{31}
 \bibcite{kim2018dynamics}{32}
 \bibcite{KLOPPE2024117090}{33}
 \bibcite{kwatra2009method}{34}
@@ -278,6 +284,7 @@
 \bibcite{WILFONG2026110055}{63}
 \bibcite{xiong2026bubble}{64}
 \bibcite{xu2019experimental}{65}
-\bibcite{ye2024improved}{66}
-\bibcite{yin2022experimental}{67}
-\bibcite{ZENG2025114259}{68}
+\bibcite{aircushion2016}{66}
+\bibcite{ye2024improved}{67}
+\bibcite{yin2022experimental}{68}
+\gdef \@abspage@last{29}
